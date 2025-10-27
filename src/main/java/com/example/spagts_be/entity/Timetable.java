@@ -1,7 +1,10 @@
+package com.example.spagts_be.entity;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDateTime;
 
 @Data
@@ -25,7 +28,7 @@ public class Timetable {
     @Column(name = "\"end\"", nullable = false)
     private LocalDateTime end;
 
-    @Column(name = "all_day",, nullable = false)
+    @Column(name = "all_day", nullable = false)
     private boolean allDay;
 
     private String color;
@@ -37,7 +40,7 @@ public class Timetable {
     @Column(name = "\"type\"", length = 10)
     private TimetableType type;
 
-    private Integer semester;
+    private Short semester;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)

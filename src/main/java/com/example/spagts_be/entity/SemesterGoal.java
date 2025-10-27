@@ -1,7 +1,10 @@
+package com.example.spagts_be.entity;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDateTime;
 
 @Data
@@ -29,7 +32,7 @@ public class SemesterGoal {
     private String teacherEvaluation;
 
     @Column(nullable = false)
-    private Integer semester;
+    private Short semester;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "modules_id", nullable = false)

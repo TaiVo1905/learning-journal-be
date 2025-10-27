@@ -1,7 +1,10 @@
+package com.example.spagts_be.entity;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -27,9 +30,9 @@ public class WeeklyGoal {
     private Boolean isCompleted;
 
     @Column(nullable = false)
-    private Integer semester;
+    private Short semester;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "student_id")
     private User student;
 

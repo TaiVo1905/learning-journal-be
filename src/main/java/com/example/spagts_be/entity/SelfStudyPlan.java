@@ -1,7 +1,10 @@
+package com.example.spagts_be.entity;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -18,7 +21,7 @@ public class SelfStudyPlan {
 
     @Column(name = "lesson_learned", columnDefinition = "TEXT")
     private String lessonLearned;
-    
+
     @Column(name = "time_allocation")
     private Integer timeAllocation;
 
@@ -43,9 +46,9 @@ public class SelfStudyPlan {
     private String note;
 
     @Column(nullable = false)
-    private Integer semester;
+    private Short semester;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "module_id")
     private Module module;
 

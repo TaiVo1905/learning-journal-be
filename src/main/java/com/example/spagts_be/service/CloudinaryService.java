@@ -36,7 +36,7 @@ public class CloudinaryService {
         }
     }
 
-    public String getImageUrl (String publicId) {
+    public String getImageUrl(String publicId) {
         return cloudinary.url().secure(true).generate(publicId);
     }
 }

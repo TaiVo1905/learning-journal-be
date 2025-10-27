@@ -149,8 +149,8 @@ CREATE TABLE IF NOT EXISTS timetables (
     user_id BIGINT NOT NULL,
     created_at TIMESTAMP,
     updated_at TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-    FOREIGN KEY (module_id) REFERENCES modules(id) ON DELETE NULL
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (module_id) REFERENCES modules(id) ON DELETE SET NULL
 );
 CREATE SEQUENCE IF NOT EXISTS timetables_seq START WITH 1 INCREMENT BY 50;
 

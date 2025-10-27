@@ -1,14 +1,17 @@
 package com.example.spagts_be.service;
 
-import com.example.spagts_be.dto.auth.AuthRequest;
+//import com.example.spagts_be.dto.auth.AuthRequest;
+
+import com.example.spagts_be.config.SecurityConfig;
 import com.example.spagts_be.dto.auth.AuthResponse;
-import com.example.spagts_be.dto.auth.RegisterRequest;
+import com.example.spagts_be.dto.auth.LoginRequest;
+import com.example.spagts_be.dto.user.UserResponse;
 import com.example.spagts_be.entity.User;
+import com.example.spagts_be.exception.BaseException;
+import com.example.spagts_be.exception.ErrorCodeNum;
 import com.example.spagts_be.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,31 +19,18 @@ import org.springframework.stereotype.Service;
 public class AuthenticationService {
 
     private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
+    private final CloudinaryService cloudinaryService;
+    private final SecurityConfig SecurityConfig;
     private final JwtService jwtService;
 
-    public AuthResponse register(RegisterRequest request) {
-        if (userRepository.findByEmail(request.email()).isPresent()) {
-            throw new IllegalArgumentException("Email already exists");
-        }
-        User user = new User();
-        user.setName(request.name());
-        user.setEmail(request.email());
-        user.setPassword(passwordEncoder.encode(request.password()));
-        user.setRole(request.role());
-        userRepository.save(user);
-        String token = jwtService.generateToken(user);
-        return new AuthResponse(token);
-    }
-
-    public AuthResponse authenticate(AuthRequest request) {
-        User user = userRepository.findByEmail(request.email())
-                .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
-        if (!passwordEncoder.matches(request.password(), user.getPassword())) {
-            throw new BadCredentialsException("Invalid credentials");
+    public AuthResponse authenticate(LoginRequest request) {
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new BaseException(ErrorCodeNum.INVALID_USER_CREDENTIALS, HttpStatus.BAD_REQUEST));
+        if (!SecurityConfig.passwordEncoder().matches(request.getPassword(), user.getPassword())) {
+            throw new BaseException(ErrorCodeNum.INVALID_USER_CREDENTIALS, HttpStatus.BAD_REQUEST);
         }
         String token = jwtService.generateToken(user);
-        return new AuthResponse(token);
+        return new AuthResponse(token, new UserResponse(user.getId(), user.getName(), cloudinaryService.getImageUrl(user.getImageKey()), user.getEmail(), user.getRole()));
     }
 }
 

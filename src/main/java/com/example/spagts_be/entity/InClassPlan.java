@@ -1,7 +1,10 @@
+package com.example.spagts_be.entity;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -32,7 +35,7 @@ public class InClassPlan {
     private Boolean problemSolved;
 
     @Column(nullable = false)
-    private Integer semester;
+    private Short semester;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "module_id")

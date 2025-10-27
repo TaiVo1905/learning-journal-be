@@ -1,7 +1,10 @@
+package com.example.spagts_be.entity;
+
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDateTime;
 import java.util.Set;
 
@@ -42,7 +45,7 @@ public class Module {
 
     @OneToMany(mappedBy = "module")
     private Set<SemesterGoal> semesterGoals;
-    
+
     @OneToMany(mappedBy = "module")
     private Set<Timetable> timetables;
 }
