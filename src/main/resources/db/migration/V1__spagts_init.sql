@@ -160,7 +160,7 @@ CREATE TABLE IF NOT EXISTS certificates (
     image_key VARCHAR(255),
     module VARCHAR(50) NOT NULL,
     date DATE NOT NULL,
-    description TEXT NOT NULL,
+    "description" TEXT NOT NULL,
     student_id BIGINT NOT NULL,
     semester SMALLINT NOT NULL CHECK (semester IN (1, 2, 3, 4, 5, 6)),
     created_at TIMESTAMP,

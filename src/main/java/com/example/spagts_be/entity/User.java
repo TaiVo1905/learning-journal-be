@@ -1,14 +1,21 @@
+package com.example.spagts_be.entity;
+
+import com.example.spagts_be.dto.shared.SimpleUserResponse;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
+
 
 @Data
 @Entity
 @Table(name = "users")
-public class User {
+public class User extends SimpleUserResponse {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,6 +23,9 @@ public class User {
 
     @Column(nullable = false)
     private String name;
+
+    @Column(name = "image_key", nullable = false)
+    private String imageKey;
 
     @Column(unique = true, nullable = false)
     private String email;
@@ -37,56 +47,38 @@ public class User {
 
     // --- Mối quan hệ ---
 
-    @OneToMany(mappedBy = "teacher")
-    private Set<ClassEntity> taughtClasses;
+    @OneToOne(mappedBy = "teacher")
+    private ClassEntity taughtClass;
 
     @OneToMany(mappedBy = "teacher")
-    private Set<Module> taughtModules;
+    @ToString.Exclude
+    private List<Module> taughtModules;
 
     @ManyToMany(mappedBy = "students")
+    @ToString.Exclude
     private Set<ClassEntity> classes;
 
     @OneToMany(mappedBy = "student")
+    @ToString.Exclude
     private Set<WeeklyGoal> weeklyGoals;
 
     @OneToMany(mappedBy = "student")
+    @ToString.Exclude
     private Set<SelfStudyPlan> selfStudyPlans;
 
     @OneToMany(mappedBy = "student")
+    @ToString.Exclude
     private Set<InClassPlan> inClassPlans;
 
     @OneToMany(mappedBy = "student")
+    @ToString.Exclude
     private Set<SemesterGoal> semesterGoals;
 
-    @OneToMany(mappedBy = "commenter")
-    private Set<Comment> comments;
-
-    @OneToMany(mappedBy = "replier")
-    private Set<Reply> replies;
-
     @OneToMany(mappedBy = "user")
+    @ToString.Exclude
     private Set<Timetable> timetables;
 
     @OneToMany(mappedBy = "student")
+    @ToString.Exclude
     private Set<Certificate> certificates;
-
-     @Override
-    public boolean isAccountNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isAccountNonLocked() {
-        return true;
-    }
-
-    @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isEnabled() {
-        return true;
-    }
 }
